@@ -36,6 +36,7 @@
 
 ## 🏗️ System Architecture
 
+<pre>
 ┌─────────────────────────────────────────────────────┐
 │ Frontend (HTML/CSS/JS) │
 └────────────────────────┬────────────────────────────┘
@@ -57,7 +58,7 @@
 │ SQL Database │
 │ (Data Layer) │
 └─────────────────┘
-
+</pre>
 
 ---
 
@@ -133,13 +134,14 @@ The AI anomaly detection system uses a multi-layer approach:
 
 ## 📁 Project Structure
 
+<pre>
 Blockchain_AI/
 ├── DataSecuring/ ← Blockchain data security module
 ├── Secure/ ← Authentication and encryption
 ├── manage.py ← Application entry point
 ├── DB.txt ← Database configuration
 └── README.md
-
+</pre>
 
 ---
 
