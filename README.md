@@ -1,181 +1,43 @@
-<div align="center">
+# Blockchain-Based Patient Data Security
 
-# 🔐 Blockchain AI Security System
+A Django prototype that lets patients choose which hospitals can find their records. The application generates a SHA-256 block hash for each new profile and checks hospital permissions during searches.
 
-### Decentralized data security powered by Artificial Intelligence
+**Stack** · Python · Django · MySQL · PyMySQL
 
-[![Python](https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white)](https://python.org)
-[![AI](https://img.shields.io/badge/AI-TensorFlow-FF6F00?style=for-the-badge&logo=tensorflow&logoColor=white)](https://tensorflow.org)
-[![SQL](https://img.shields.io/badge/Database-SQL-4479A1?style=for-the-badge&logo=mysql&logoColor=white)](https://mysql.com)
-[![License](https://img.shields.io/badge/License-MIT-10B981?style=for-the-badge)](LICENSE)
+## How it works
 
-</div>
+1. **Create a profile.** A patient enters a description of their condition and selects one or both hospitals in the [profile form](Secure/templates/CreateProfile.html).
+2. **Record the profile.** The application creates a block from selected profile fields and the hospital access list. It stores the resulting hash alongside the patient record in MySQL.
+3. **Filter search results.** A hospital searches by keyword. The application checks each matching record against its access list before displaying it.
 
----
+For example, if a patient selects only Hospital 1, the same keyword search produces different results for the two hospitals.
 
-## 🧠 Overview
+| Search by | Keyword matches | Expected result |
+| --- | --- | --- |
+| Hospital 1 | Yes | Profile shown |
+| Hospital 2 | Yes | Profile omitted |
+| Either hospital | No | Profile omitted |
 
-**Blockchain AI Security System** combines **Blockchain technology** and **Artificial Intelligence** to create a next-generation data security platform. The system provides tamper-proof data storage through decentralized blockchain principles while using AI-driven anomaly detection to identify and prevent security threats in real time.
+## Implementation
 
-> Secure your data with the immutability of blockchain and the intelligence of AI — working together to detect threats before they happen.
+| Component | Source |
+| --- | --- |
+| Block creation and hashing | [`Blockchain` and `Block`](Secure/views.py#L1-L118) |
+| Hospital access checks | [`PatientDataAccess`](Secure/views.py#L175-L202) |
+| Profile creation and storage | [`CreateProfileData`](Secure/views.py#L203-L244) |
+| Database schema | [`DB.txt`](DB.txt) |
 
----
+The application starts a new in-memory chain for each profile. MySQL stores the records and their hashes. The prototype does not maintain a shared ledger or automatically verify later changes to the records.
 
-## ✨ Key Features
+## Local demonstration
 
-| Feature | Description |
-|---------|-------------|
-| 🔗 **Blockchain Storage** | Decentralized, tamper-proof data storage and verification |
-| 🤖 **AI Anomaly Detection** | Machine learning models that detect suspicious patterns in real time |
-| 🔐 **Smart Authentication** | AI-driven authentication for secure access to the platform |
-| 📊 **Security Dashboard** | Real-time monitoring and visualization of security events |
-| ⚡ **Auto Response** | Automated threat response when anomalies are detected |
-| 🗄️ **SQL Integration** | Structured data management with full database support |
+Use **synthetic data only**. This project is an educational prototype for local use.
 
----
+1. In a Python virtual environment, install Django and PyMySQL.
+2. Run [`DB.txt`](DB.txt) on a local MySQL instance to create the `SecuringData` database and `patients` table.
+3. Configure the local database connection in [Django settings](DataSecuring/settings.py) and the direct PyMySQL connections in [the views](Secure/views.py). Check that the template path points to your local `Secure/templates` directory.
+4. From the repository root, run `python manage.py runserver` and open [the home page](http://127.0.0.1:8000/index.html).
 
-## 🏗️ System Architecture
+## License
 
-<pre>
-┌─────────────────────────────────────────────────────┐
-│ Frontend (HTML/CSS/JS) │
-└────────────────────────┬────────────────────────────┘
-│
-┌───────────────┴───────────────┐
-│ │
-┌────────▼────────┐ ┌────────▼────────┐
-│ AI Module │ │ Blockchain │
-│ (Python/ML) │ │ Data Layer │
-│ │ │ │
-│ • Anomaly Det. │ │ • Data Integrity│
-│ • Auth System │ │ • Audit Trail │
-│ • Threat Score │ │ • Verification │
-└────────┬────────┘ └────────┬────────┘
-│ │
-└───────────────┬───────────────┘
-│
-┌────────▼────────┐
-│ SQL Database │
-│ (Data Layer) │
-└─────────────────┘
-</pre>
-
----
-
-## 🛠️ Tech Stack
-
-### AI & Machine Learning
-- **Python 3.8+** — Core backend logic
-- **TensorFlow / PyTorch** — Deep learning models for anomaly detection
-- **Scikit-learn** — Machine learning algorithms
-- **NumPy / Pandas** — Data processing and analysis
-
-### Database
-- **SQL (MySQL / PostgreSQL)** — Structured data storage and management
-
-### Frontend
-- **HTML5 / CSS3 / JavaScript** — User interface and dashboard
-
-### Security
-- **Blockchain concepts** — Decentralized data integrity verification
-- **Encryption** — End-to-end data protection
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- Python 3.8+
-- MySQL or PostgreSQL
-- Node.js 16+
-
-### Installation
-
-**1. Clone the repository**
-```bash
-git clone https://github.com/Adithya17-star/Blockchain_AI.git
-cd Blockchain_AI
-```
-
-**2. Set up the database**
-```sql
-CREATE DATABASE data_security;
-```
-
-**3. Install Python dependencies**
-```bash
-pip install numpy pandas scikit-learn tensorflow torch
-```
-
-**4. Train the AI model**
-```bash
-python detect_anomalies.py --train
-```
-
-**5. Start the application**
-```bash
-python manage.py
-```
-
----
-
-## 🤖 AI Module
-
-The AI anomaly detection system uses a multi-layer approach:
-
-- **Data Preprocessing** — Cleans and normalizes incoming data
-- **Feature Extraction** — Identifies key security indicators
-- **Anomaly Detection** — Flags unusual patterns using trained ML models
-- **Threat Scoring** — Assigns risk scores from 0–100 to each event
-- **Auto Response** — Triggers alerts when threat score exceeds threshold
-
----
-
-## 📁 Project Structure
-
-<pre>
-Blockchain_AI/
-├── DataSecuring/ ← Blockchain data security module
-├── Secure/ ← Authentication and encryption
-├── manage.py ← Application entry point
-├── DB.txt ← Database configuration
-└── README.md
-</pre>
-
----
-
-## 🔒 Security Features
-
-- ✅ End-to-end encryption for all data in transit
-- ✅ Immutable audit logs using blockchain principles
-- ✅ AI-powered real-time threat detection
-- ✅ Multi-factor authentication support
-- ✅ Automated anomaly response system
-- ✅ SQL-based secure data management
-
----
-
-## 🤝 Contributing
-
-Contributions are welcome!
-
-1. Fork the repository
-2. Create your feature branch (`git checkout -b feature/security-enhancement`)
-3. Commit your changes (`git commit -m "Add new security feature"`)
-4. Push to the branch (`git push origin main`)
-5. Open a Pull Request
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License — see the [LICENSE](LICENSE) file for details.
-
----
-
-<div align="center">
-
-Made with ❤️ by [Adithya17-star](https://github.com/Adithya17-star)
-
-</div>
+[MIT](LICENSE) · [Adithya Kakarla](https://github.com/Adithya17-star)
